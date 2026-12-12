@@ -12,3 +12,8 @@ lint:
 	fi; \
 	verible-verilog-syntax $(RTL) $(SIM); \
 	verible-verilog-lint --rules=parameter-name-style=localparam_style:ALL_CAPS $(RTL) $(SIM)
+
+.PHONY: test
+test:
+	verilator --binary --timing -j 4 --top-module tcore_tb $(RTL) $(SIM)
+	./obj_dir/Vtcore_tb

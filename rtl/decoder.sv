@@ -149,7 +149,7 @@ module decoder (
             default: ctrl.illegal_instr = 1'b1;
         endcase
 
-        // Invalid sub-encodings must never issue a partial operation.
+        // if invalid we clear so nothing can occur
         if (ctrl.illegal_instr) begin
             ctrl = '0;
             ctrl.illegal_instr = 1'b1;

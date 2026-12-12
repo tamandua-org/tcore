@@ -58,9 +58,13 @@ module tcore (
         .imm
     );
 
-    logic [4:0] rs1_addr = imem_instr[19:15];
-    logic [4:0] rs2_addr = imem_instr[24:20];
-    logic [4:0] rd_addr = imem_instr[11:7];
+    logic [4:0] rs1_addr;
+    logic [4:0] rs2_addr;
+    logic [4:0] rd_addr;
+
+    assign rs1_addr = imem_instr[19:15];
+    assign rs2_addr = imem_instr[24:20];
+    assign rd_addr = imem_instr[11:7];
 
     regFile registers (
         .clk,
