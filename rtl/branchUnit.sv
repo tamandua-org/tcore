@@ -2,17 +2,17 @@ import isa_pkg::*;
 import tcore_pkg::*;
 
 module branchUnit (
-    input logic       [ARCHSIZE-1:0] pc,
-    input logic       [ARCHSIZE-1:0] imm,
-    input logic       [ARCHSIZE-1:0] rs1_data,
-    input logic       [ARCHSIZE-1:0] rs2_data,
+    input logic       [XLEN-1:0]     pc,
+    input logic       [XLEN-1:0]     imm,
+    input logic       [XLEN-1:0]     rs1_data,
+    input logic       [XLEN-1:0]     rs2_data,
     input logic                      branch,
     input branch_op_t                branch_op,
     input logic                      jal,
     input logic                      jalr,
 
     output logic                taken,
-    output logic [ARCHSIZE-1:0] target
+    output logic [XLEN-1:0]     target
 );
 
     logic condition_met;

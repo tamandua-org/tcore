@@ -2,9 +2,9 @@ import isa_pkg::*;
 import tcore_pkg::*;
 
 module immGen (
-    input  logic      [ARCHSIZE-1:0] instr,
+    input  logic      [XLEN-1:0]     instr,
     input  imm_type_t                imm_type,
-    output logic      [ARCHSIZE-1:0] imm
+    output logic      [XLEN-1:0]     imm
 );
 
     always_comb begin

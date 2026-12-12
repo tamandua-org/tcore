@@ -4,13 +4,13 @@ module imem #(
     parameter int    DEPTH_WORDS = 262144, // 1 MiB
     parameter string INIT_FILE   = ""
 ) (
-    input  logic [ARCHSIZE-1:0] addr,
-    output logic [ARCHSIZE-1:0] instr,
+    input  logic [XLEN-1:0]     addr,
+    output logic [XLEN-1:0]     instr,
     output logic                fault
 );
 
-    logic [ARCHSIZE-1:0] mem[DEPTH_WORDS];
-    logic [ARCHSIZE-1:0] word_idx;
+    logic [XLEN-1:0]     mem[DEPTH_WORDS];
+    logic [XLEN-1:0]     word_idx;
 
     // Hex files use word indices. @00000400 corresponds to BOOT_ADDR (0x1000).
     initial begin

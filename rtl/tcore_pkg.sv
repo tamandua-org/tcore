@@ -1,10 +1,10 @@
 package tcore_pkg;
 
-    import isa_pkg::ARCHSIZE;
+    import isa_pkg::XLEN;
 
     // System constants
-    localparam logic [ARCHSIZE-1:0] BOOT_ADDR = 32'h0000_1000;  // pc after reset
-    localparam logic [ARCHSIZE-1:0] EXC_ADDR = 32'h0000_2000;  // exception vector (not used yet)
+    localparam logic [XLEN-1:0] BOOT_ADDR = 32'h0000_1000;  // pc after reset
+    localparam logic [XLEN-1:0] EXC_ADDR = 32'h0000_2000;  // exception vector (not used yet)
 
     // decoded control types
     typedef enum logic [3:0] {

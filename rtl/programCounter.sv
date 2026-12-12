@@ -5,8 +5,8 @@ module programCounter (
     input  logic                clk,
     input  logic                rst,
     input  logic                enable,
-    input  logic [ARCHSIZE-1:0] next_pc,
-    output logic [ARCHSIZE-1:0] pc
+    input  logic [XLEN-1:0]     next_pc,
+    output logic [XLEN-1:0]     pc
 );
 
     always_ff @(posedge clk) begin

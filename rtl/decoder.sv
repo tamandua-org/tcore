@@ -2,8 +2,8 @@ import isa_pkg::*;
 import tcore_pkg::*;
 
 module decoder (
-    input  logic  [ARCHSIZE-1:0] instr,
-    output ctrl_t                ctrl
+    input  logic  [XLEN-1:0] instr,
+    output ctrl_t            ctrl
 );
 
     logic [6:0] opcode;
@@ -30,7 +30,7 @@ module decoder (
     endfunction
 
     always_comb begin
-        // Zero selects rs1, rs2, ALU_ADD and WB_ALU with all writes disabled.
+        // Zero selects rs1, rs2, ALU_ADD and WB_ALU with all writes disabled
         ctrl = '0;
 
         case (opcode)

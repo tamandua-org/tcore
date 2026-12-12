@@ -7,16 +7,16 @@ module regFile (
     // read ports (combinational)
     input  logic [REG_ADDR_BITS-1:0] rs1_addr,
     input  logic [REG_ADDR_BITS-1:0] rs2_addr,
-    output logic [     ARCHSIZE-1:0] rs1_data,
-    output logic [     ARCHSIZE-1:0] rs2_data,
+    output logic [     XLEN-1:0]     rs1_data,
+    output logic [     XLEN-1:0]     rs2_data,
 
     // write port (synchronous)
     input logic                     we,
     input logic [REG_ADDR_BITS-1:0] rd_addr,
-    input logic [     ARCHSIZE-1:0] rd_data
+    input logic [     XLEN-1:0]     rd_data
 );
 
-    logic [ARCHSIZE-1:0] regs[NUM_REGS];
+    logic [XLEN-1:0]     regs[NUM_REGS];
 
     always_ff @(posedge clk) begin
         if (rst) begin

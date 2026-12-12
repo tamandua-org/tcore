@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1500" viewBox="0 0 1500 1500"><title>TCore | Decoder routing</title>
+<defs><marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#16699a"/></marker></defs>
+<defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#7044b5"/></marker></defs>
+<defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#b23e30"/></marker></defs>
+<defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007868"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1500" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1500" height="110" rx="0" fill="#132e46" stroke="none" stroke-width="1.7"/>
+<text x="44" y="51" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="white" font-weight="700" text-anchor="start">TCore   /   Control signal routing</text>
+<text x="46" y="85" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#c7dfeb" font-weight="400" text-anchor="start">Read left to right. Each row follows one group of decoder outputs to its hardware destination.</text>
+<text x="44" y="160" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#536a7b" font-weight="700" text-anchor="start">SOURCE</text>
+<text x="254" y="160" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#536a7b" font-weight="700" text-anchor="start">CTRL_T FIELDS</text>
+<text x="625" y="160" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#536a7b" font-weight="700" text-anchor="start">CONSUMER</text>
+<text x="1000" y="160" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#536a7b" font-weight="700" text-anchor="start">EFFECT</text>
+<rect x="42" y="190" width="166" height="1113" rx="9" fill="#eee8fd" stroke="#7044b5" stroke-width="1.7"/>
+<text x="60" y="232" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#7044b5" font-weight="700" text-anchor="start">decoder</text>
+<text x="60" y="278" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">imem_instr</text>
+<text x="60" y="310" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">     ↓</text>
+<text x="60" y="342" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">  opcode</text>
+<text x="60" y="374" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">  funct3</text>
+<text x="60" y="406" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">  funct7</text>
+<text x="60" y="438" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">     ↓</text>
+<text x="60" y="470" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">  ctrl_t</text>
+<text x="60" y="502" font-family="Menlo, monospace" font-size="18" fill="#7044b5" font-weight="400" text-anchor="start">  32 bits</text>
+<text x="61" y="1240" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#7044b5" font-weight="700" text-anchor="start">21 fields</text>
+<text x="61" y="1271" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#7044b5" font-weight="700" text-anchor="start">18 in use</text>
+<path d="M208 235H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="190" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="241" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">imm_type [3]</text>
+<path d="M570 235H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="190" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="242" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">immGen</text>
+<path d="M935 235H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="227" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">I, S, B, U or J → imm</text>
+<text x="998" y="255" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">imm feeds operand B and branchUnit.</text>
+<path d="M208 337H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="292" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="343" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">src_a [2]   src_b [1]</text>
+<path d="M570 337H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="292" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="344" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">Operand muxes</text>
+<path d="M935 337H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="329" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">A = rs1_data, pc or 0</text>
+<text x="998" y="357" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">B = rs2_data or imm</text>
+<path d="M208 439H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="394" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="445" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">alu_op [4]</text>
+<path d="M570 439H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="394" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="446" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">alu</text>
+<path d="M935 439H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="431" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">alu_result → writeback and LSU</text>
+<text x="998" y="459" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">The ALU adds rs1 + imm for loads and stores.</text>
+<path d="M208 541H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="496" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="547" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">mul_op [2]</text>
+<path d="M570 541H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="496" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="548" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">multiplier</text>
+<path d="M935 541H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="533" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">mul_result → writeback</text>
+<text x="998" y="561" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">Raw register operands bypass the ALU muxes.</text>
+<path d="M208 643H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="598" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="634" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">branch [1]   branch_op [3]</text>
+<text x="259" y="665" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">jal [1]   jalr [1]</text>
+<path d="M570 643H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="598" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="650" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">branchUnit</text>
+<path d="M935 643H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="635" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">taken → next_pc mux select</text>
+<text x="998" y="663" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">target → next_pc mux and alignment check</text>
+<path d="M208 745H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="700" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="751" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">mem_size [2]   load_unsigned [1]</text>
+<path d="M570 745H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="700" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="752" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">loadStoreUnit</text>
+<path d="M935 745H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="737" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">Offset + size → lanes and alignment</text>
+<text x="998" y="765" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">Load signedness → sign or zero extension</text>
+<path d="M208 847H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="802" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="853" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">mem_read [1]   mem_write [1]</text>
+<path d="M570 847H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="802" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="854" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">Request and trap logic</text>
+<path d="M935 847H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="839" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">dmem_req → dmem.req</text>
+<text x="998" y="867" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">Both classify faults. mem_write gates the mask.</text>
+<path d="M208 949H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="904" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="955" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">wb_sel [2]</text>
+<path d="M570 949H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="904" width="318" height="90" rx="9" fill="white" stroke="#16699a" stroke-width="1.7"/>
+<text x="636" y="956" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16699a" font-weight="700" text-anchor="start">Writeback mux</text>
+<path d="M935 949H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="941" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#16699a" font-weight="700" text-anchor="start">Selected result → rd_data</text>
+<text x="998" y="969" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">Sources are ALU, LSU, PC + 4 and multiplier.</text>
+<path d="M208 1051H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="1006" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="1057" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">reg_write [1]</text>
+<path d="M570 1051H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="1006" width="318" height="90" rx="9" fill="white" stroke="#007868" stroke-width="1.7"/>
+<text x="636" y="1058" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#007868" font-weight="700" text-anchor="start">Register write gate</text>
+<path d="M935 1051H982" fill="none" stroke="#16699a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="998" y="1043" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#007868" font-weight="700" text-anchor="start">we → regFile</text>
+<text x="998" y="1071" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">Requires !rst and !trap. x0 ignores writes.</text>
+<path d="M208 1153H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="1108" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="1144" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">illegal_instr [1]   ecall [1]</text>
+<text x="259" y="1175" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">ebreak [1]</text>
+<path d="M570 1153H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="1108" width="318" height="90" rx="9" fill="white" stroke="#b23e30" stroke-width="1.7"/>
+<text x="636" y="1160" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#b23e30" font-weight="700" text-anchor="start">Trap priority logic</text>
+<path d="M935 1153H982" fill="none" stroke="#b23e30" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a2)"/>
+<text x="998" y="1145" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#b23e30" font-weight="700" text-anchor="start">trap → PC hold and register write inhibit</text>
+<text x="998" y="1173" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">trap_cause and trap_value → core outputs</text>
+<path d="M208 1255H242" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="243" y="1210" width="327" height="90" rx="9" fill="white" stroke="#7044b5" stroke-width="1.7"/>
+<text x="259" y="1246" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">uses_rs1 [1]   uses_rs2 [1]</text>
+<text x="259" y="1277" font-family="Menlo, monospace" font-size="16" fill="#7044b5" font-weight="700" text-anchor="start">fence [1]</text>
+<path d="M570 1255H616" fill="none" stroke="#7044b5" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="617" y="1210" width="318" height="90" rx="9" fill="white" stroke="#536a7b" stroke-width="1.7"/>
+<text x="636" y="1262" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#536a7b" font-weight="700" text-anchor="start">No consumer yet</text>
+<text x="998" y="1247" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#536a7b" font-weight="700" text-anchor="start">No effect on the current datapath</text>
+<text x="998" y="1275" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#536a7b" font-weight="400" text-anchor="start">Reserved for hazards and memory ordering.</text>
+<rect x="42" y="1332" width="1415" height="127" rx="9" fill="#132e46" stroke="none" stroke-width="1.7"/>
+<text x="64" y="1371" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="white" font-weight="700" text-anchor="start">Additional control inputs</text>
+<text x="64" y="1405" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#d7e9f4" font-weight="400" text-anchor="start">rst resets the PC and register file and blocks data requests. imem_fault blocks data requests and raises a trap.</text>
+<text x="64" y="1435" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#d7e9f4" font-weight="400" text-anchor="start">misaligned suppresses the request. dmem_fault rejects the access in memory. A taken target must be 4-byte aligned.</text>
+</svg>

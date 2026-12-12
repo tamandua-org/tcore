@@ -1,12 +1,13 @@
 package isa_pkg;
 
-    localparam int ARCHSIZE = 32;
+    localparam int XLEN = 32;
     localparam int NUM_REGS = 32;
     localparam int REG_ADDR_BITS = $clog2(NUM_REGS);
 
-    localparam logic [ARCHSIZE-1:0] NOP = 32'h0000_0013;  // addi x0, x0, 0
+    localparam logic [XLEN-1:0] NOP = 32'h0000_0013;  // addi x0, x0, 0
 
     // encoded instruction stuff
+    // we divide it more than just i,s,j... due to exceptions to the cases
     // Opcodes, instr[6:0]
     localparam logic [6:0] OPC_AUIPC = 7'b0010111;
     localparam logic [6:0] OPC_MISC_MEM = 7'b0001111;

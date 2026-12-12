@@ -6,28 +6,28 @@ module tcore (
     input logic rst,
 
     // Instruction fetch
-    output logic [ARCHSIZE-1:0] imem_addr,
-    input  logic [ARCHSIZE-1:0] imem_instr,
-    input  logic                imem_fault,
+    output logic [XLEN-1:0] imem_addr,
+    input  logic [XLEN-1:0] imem_instr,
+    input  logic            imem_fault,
 
-    // Data memory returns the aligned word containing the requested byte address.
-    output logic                dmem_req,
-    output logic [ARCHSIZE-1:0] dmem_addr,
-    output logic [ARCHSIZE-1:0] dmem_wdata,
-    output logic [         3:0] dmem_wstrb,
-    input  logic [ARCHSIZE-1:0] dmem_rdata,
-    input  logic                dmem_fault,
+    // data memory access with a byte mask for writing to offset bytes or halfwords
+    output logic            dmem_req,
+    output logic [XLEN-1:0] dmem_addr,
+    output logic [XLEN-1:0] dmem_wdata,
+    output logic [     3:0] dmem_byte_mask,
+    input  logic [XLEN-1:0] dmem_rdata,
+    input  logic            dmem_fault,
 
-    // imem_addr holds the faulting PC while trap is asserted.
-    output logic                      trap,
-    output exception_t                trap_cause,
-    output logic       [ARCHSIZE-1:0] trap_value
+    // imem_addr holds the faulting PC while trap is asserted
+    output logic                  trap,
+    output exception_t            trap_cause,
+    output logic       [XLEN-1:0] trap_value
 );
 
     // Fetch
-    logic [ARCHSIZE-1:0] pc;
-    logic [ARCHSIZE-1:0] pc_plus_four;
-    logic [ARCHSIZE-1:0] next_pc;
+    logic [XLEN-1:0] pc;
+    logic [XLEN-1:0] pc_plus_four;
+    logic [XLEN-1:0] next_pc;
 
     programCounter pcReg (
         .clk,
@@ -41,11 +41,11 @@ module tcore (
     assign pc_plus_four = pc + 32'd4;
 
     // Decode and register read
-    ctrl_t ctrl;
-    logic [ARCHSIZE-1:0] imm;
-    logic [ARCHSIZE-1:0] rs1_data;
-    logic [ARCHSIZE-1:0] rs2_data;
-    logic [ARCHSIZE-1:0] rd_data;
+    ctrl_t            ctrl;
+    logic  [XLEN-1:0] imm;
+    logic  [XLEN-1:0] rs1_data;
+    logic  [XLEN-1:0] rs2_data;
+    logic  [XLEN-1:0] rd_data;
 
     decoder instructionDecoder (
         .instr(imem_instr),
@@ -58,23 +58,27 @@ module tcore (
         .imm
     );
 
+    logic [4:0] rs1_addr = imem_instr[19:15];
+    logic [4:0] rs2_addr = imem_instr[24:20];
+    logic [4:0] rd_addr = imem_instr[11:7];
+
     regFile registers (
         .clk,
         .rst,
-        .rs1_addr(imem_instr[19:15]),
-        .rs2_addr(imem_instr[24:20]),
+        .rs1_addr,
+        .rs2_addr,
         .rs1_data,
         .rs2_data,
         .we(ctrl.reg_write && !trap && !rst),
-        .rd_addr(imem_instr[11:7]),
+        .rd_addr,
         .rd_data
     );
 
     // Execute
-    logic [ARCHSIZE-1:0] operand_a;
-    logic [ARCHSIZE-1:0] operand_b;
-    logic [ARCHSIZE-1:0] alu_result;
-    logic [ARCHSIZE-1:0] mul_result;
+    logic [XLEN-1:0] operand_a;
+    logic [XLEN-1:0] operand_b;
+    logic [XLEN-1:0] alu_result;
+    logic [XLEN-1:0] mul_result;
 
     always_comb begin
         case (ctrl.src_a)
@@ -101,8 +105,8 @@ module tcore (
         .result(mul_result)
     );
 
-    logic                taken;
-    logic [ARCHSIZE-1:0] target;
+    logic            taken;
+    logic [XLEN-1:0] target;
 
     branchUnit branchLogic (
         .pc,
@@ -121,25 +125,25 @@ module tcore (
 
     // Memory. FENCE needs no stall while all accesses complete in program order
     // within one cycle. A store buffer will need to drain on ctrl.fence.
-    logic [ARCHSIZE-1:0] load_data;
-    logic [         3:0] byte_mask;
-    logic                misaligned;
+    logic [XLEN-1:0] load_data;
+    logic [     3:0] byte_mask;
+    logic            misaligned;
 
     loadStoreUnit lsu (
         .mem_size(ctrl.mem_size),
         .load_unsigned(ctrl.load_unsigned),
-        .byte_offset(alu_result[1:0]),
+        .addr(alu_result),
         .store_data(rs2_data),
         .mem_rdata(dmem_rdata),
+        .mem_addr(dmem_addr),
         .load_data,
         .mem_wdata(dmem_wdata),
         .byte_mask,
         .misaligned
     );
 
-    assign dmem_addr  = alu_result;
-    assign dmem_req   = !rst && !imem_fault && !misaligned && (ctrl.mem_read || ctrl.mem_write);
-    assign dmem_wstrb = (dmem_req && ctrl.mem_write) ? byte_mask : '0;
+    assign dmem_req = !rst && !imem_fault && !misaligned && (ctrl.mem_read || ctrl.mem_write);
+    assign dmem_byte_mask = (dmem_req && ctrl.mem_write) ? byte_mask : '1;
 
     // Hold on a synchronous trap until reset. Faulting memory requests must be
     // rejected by the memory, so the response never feeds back into the request.
