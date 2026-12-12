@@ -1,29 +1,29 @@
 import isa_pkg::*;
 
 module regFile (
-    input  logic                     clk,
-    input  logic                     rst,
+    input logic clk,
+    input logic rst,
 
     // read ports (combinational)
     input  logic [REG_ADDR_BITS-1:0] rs1_addr,
     input  logic [REG_ADDR_BITS-1:0] rs2_addr,
-    output logic [XLEN-1:0]          rs1_data,
-    output logic [XLEN-1:0]          rs2_data,
+    output logic [     ARCHSIZE-1:0] rs1_data,
+    output logic [     ARCHSIZE-1:0] rs2_data,
 
     // write port (synchronous)
-    input  logic                     we,
-    input  logic [REG_ADDR_BITS-1:0] rd_addr,
-    input  logic [XLEN-1:0]          rd_data
+    input logic                     we,
+    input logic [REG_ADDR_BITS-1:0] rd_addr,
+    input logic [     ARCHSIZE-1:0] rd_data
 );
 
-    logic [XLEN-1:0] regs [NUM_REGS];
+    logic [ARCHSIZE-1:0] regs[NUM_REGS];
 
     always_ff @(posedge clk) begin
         if (rst) begin
             for (int i = 0; i < NUM_REGS; i++) begin
                 regs[i] <= '0;
             end
-        end else if (we && rd_addr != '0) begin // x0 is hardwired to 0
+        end else if (we && rd_addr != '0) begin  // x0 is hardwired to 0
             regs[rd_addr] <= rd_data;
         end
     end
